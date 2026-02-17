@@ -1,0 +1,39 @@
+---------
+CONCLUSIONES DEL EJERCICIO AUTOMATIZACIÓN DEMOBLAZE STORE
+------------------
+
+HALLAZGOS
+
+1.  El patrón Screenplay mejora la reutilización del código y la
+    legibilidad de las pruebas.
+2.  Serenity BDD permite generar reportes detallados sin configuraciones
+    complejas.
+3.  Las fallas más comunes estuvieron relacionadas con:
+    -   Sincronización de elementos.
+    -   Alertas del navegador.
+    -   Elementos no interactuables.
+4.  El uso de esperas explícitas (WaitUntil) resultó fundamental para
+    estabilizar las pruebas.
+5.  La configuración adecuada del WebDriver evita errores de
+    instanciación.
+
+BUENAS PRÁCTICAS IDENTIFICADAS
+
+-   Evitar Thread.sleep y usar esperas de Serenity.
+-   Centralizar la creación del WebDriver.
+-   Separar Tasks, Interactions y Questions curettement.
+-   Usar serenity.step.delay solo para depuración.
+
+CONCLUSIONES
+
+La automatización usando Serenity Screenplay proporciona una estructura
+escalable y mantenible para pruebas funcionales UI. El ejercicio
+permitió comprender la importancia del manejo de sincronización, alertas
+y configuración del navegador para lograr ejecuciones estables.
+
+El enfoque Screenplay facilita la colaboración entre QA y desarrollo al
+expresar las pruebas en términos de comportamiento del usuario.
+
+------------------------------------------------------------------------
+
+Autor: Jeison Fabián Rojas Orrego

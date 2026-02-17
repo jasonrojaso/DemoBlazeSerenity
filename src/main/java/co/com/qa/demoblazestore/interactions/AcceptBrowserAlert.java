@@ -1,0 +1,35 @@
+package co.com.qa.demoblazestore.interactions;
+
+
+import net.serenitybdd.screenplay.Actor;
+import net.serenitybdd.screenplay.Interaction;
+import net.serenitybdd.screenplay.Tasks;
+import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class AcceptBrowserAlert implements Interaction {
+
+    public static AcceptBrowserAlert now() {
+        return Tasks.instrumented(AcceptBrowserAlert.class);
+    }
+
+    @Override
+    public <T extends Actor> void performAs(T actor) {
+
+        WebDriverWait wait = new WebDriverWait(
+                BrowseTheWeb.as(actor).getDriver(),
+                Duration.ofSeconds(10)
+        );
+
+        wait.until(ExpectedConditions.alertIsPresent());
+
+        BrowseTheWeb.as(actor)
+                .getDriver()
+                .switchTo()
+                .alert()
+                .accept();
+    }
+}
